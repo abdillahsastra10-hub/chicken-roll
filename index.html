@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicken Crunch Roll </title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--text:#111;--card:#fff;--accent:#c62828;--muted:#777}
+body.dark{--bg:#0e0e0e;--text:#f5f5f5;--card:#1c1c1c;--accent:#ff5252;--muted:#aaa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins;background:var(--bg);color:var(--text)}
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:999;
+  padding:20px 40px;
+  transition:.3s;
+  text-align:center;
+}
+header.scrolled{
+  background:linear-gradient(135deg,var(--accent),#ff7043);
+  box-shadow:0 10px 30px rgba(0,0,0,.3)
+}
+header h1{color:white;margin:0;font-size:26px}
+
+nav{
+  margin-top:12px;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  align-items:center
+}
+header.scrolled{background:linear-gradient(135deg,var(--accent),#ff7043);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+header h1{margin:0;color:white;font-size:22px}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:white;text-decoration:none;position:relative;font-weight:500}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:white;transition:.3s}
+nav a:hover::after{width:100%}
+.toggle-btn{background:rgba(255,255,255,.25);border:none;color:white;padding:8px 14px;border-radius:20px;cursor:pointer}
+.menu-btn{display:none;color:white;font-size:26px;cursor:pointer}
+@media(max-width:768px){nav{position:fixed;top:70px;right:-100%;flex-direction:column;background:var(--card);width:230px;height:100vh;padding:30px;transition:.3s}nav.active{right:0}nav a{color:var(--text)}nav a::after{background:var(--accent)}.menu-btn{display:block}}
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:160px 40px 80px;
+  background:linear-gradient(135deg,#b71c1c,#ff7043);
+  color:white
+}
+.hero img{display:none}
+.hero h2{font-size:48px;margin-bottom:10px}
+.hero p{font-size:18px;opacity:.9}
+.hero img{width:100%;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero h2{font-size:46px}
+.hero p{color:var(--muted);font-size:18px}
+section{padding:90px 40px}
+.section-title{font-size:34px;margin-bottom:30px}
+.search{max-width:400px;padding:14px;border-radius:30px;border:1px solid #ccc;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+.card{background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.12);transition:.4s;cursor:pointer}
+.card:hover{transform:translateY(-10px)}
+.card img{width:100%;height:200px;object-fit:cover}
+.content{padding:22px}
+.stars{color:gold;font-size:18px}
+.btn{display:inline-block;padding:14px 28px;border-radius:30px;background:linear-gradient(135deg,var(--accent),#ff7043);color:white;text-decoration:none;font-weight:600;margin-top:15px}
+.review-card{margin-top:20px}
+input,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #ccc;margin-top:12px;font-family:Poppins}
+button.submit{width:100%;padding:14px;border:none;border-radius:30px;margin-top:15px;background:linear-gradient(135deg,var(--accent),#ff7043);color:white;font-weight:600}
+footer{text-align:center;padding:50px;color:var(--muted)}
+
+
+</style>
+</head>
+<body>
+<header id="header">
+<h1>🍗 Chicken Crunch Roll</h1>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="menu_detail.html">Menu</a>
+<a href="#gallery">Galeri</a>
+<a href="#location">Lokasi</a>
+<a href="#order">Order</a>
+<a href="#review">Ulasan</a>
+<button class="toggle-btn" onclick="toggleMode()">🌙/☀️</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div>
+<h2>Street Food Rasa Restoran</h2>
+<p>Chicken Crunch Roll hadir dengan kualitas premium, rasa konsisten, dan tampilan modern.</p>
+<a href="menu_detail.html" class="btn">Explore Menu</a>
+</div>
+<img src="https://images.unsplash.com/photo-1604908177522-402e63b7d8c4">
+</section>
+
+
+<section id="gallery">
+<h2 class="section-title">Galeri</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5"></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de"></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1"></div>
+</div>
+</section>
+
+<section id="location">
+  <h2 class="section-title">Lokasi & Jam Buka</h2>
+  <p>📍 <strong>Chicken Crunch Roll</strong></p>
+  <p>Jl. Jendral Besar A.H Nasution No.88, Medan Polonia, Medan</p>
+  <p>🕒 Buka setiap hari: <strong>11.00 – 22.00</strong></p>
+  
+  <div style="width:100%;height:0;padding-bottom:56%;position:relative;margin-top:20px;">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3163.123456789012!2d106.123456789!3d-6.123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0000000000000000%3A0x123456789abcdef!2sChicken+Crunch+Roll!5e0!3m2!1sen!2sid!4v16100000"
+      width="100%"
+      height="100%"
+      style="border:0;position:absolute;top:0;left:0;"
+      allowfullscreen=""
+      loading="lazy"
+    ></iframe>
+  </div>
+
+  <a class="btn" href="https://www.google.com/maps/place/Hangry+Johor+-+Moon+Chicken+x+San+Gyu+x+Ayam+Koplo+x+Dari+Pada+x+Wai+Thai+Food/@3.5473142,98.6741034,16.01z/data=!4m6!3m5!1s0x303131041bafd5b3:0xc76e8c485b1ef4f3!8m2!3d3.5414829!4d98.6704148!16s%2Fg%2F11t6mrmt4b?entry=ttu&g_ep=EgoyMDI2MDEyNS4wIKXMDSoKLDEwMDc5MjA3MUgBUAM%3D" target="_blank">
+    Buka di Google Maps
+  </a>
+</section>
+
+
+<section id="order">
+<h2 class="section-title">Order Online</h2>
+<a class="btn" href="https://shopee.co.id/m/shopeefood" target="_blank">ShopeeFood</a>
+<a class="btn" href="https://www.gojek.com/gofood/" target="_blank">GoFood</a>
+</section>
+
+<section id="review">
+<h2 class="section-title">Ulasan Pelanggan</h2>
+<form onsubmit="addReview(event)">
+<input id="name" placeholder="Nama" required>
+<textarea id="reviewText" placeholder="Ulasan" required></textarea>
+<button class="submit">Kirim</button>
+</form>
+<div id="reviewList"></div>
+</section>
+
+<footer>© 2026 Chicken Crunch Roll </footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h3 id="mTitle"></h3>
+<p id="mDesc"></p>
+<p id="mStar"></p>
+</div>
+</div>
+
+<script>
+const header=document.getElementById('header')
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>50))
+function toggleMode(){document.body.classList.toggle('dark')}
+function toggleMenu(){nav.classList.toggle('active')}
+function openModal(t,d,s,i){modal.classList.add('active');mTitle.innerText=t;mDesc.innerText=d;mStar.innerText=s}
+function closeModal(){modal.classList.remove('active')}
+function addReview(e){e.preventDefault();const d=document.createElement('div');d.className='card review-card';d.innerHTML='<div class=content><strong>'+name.value+'</strong><p>'+reviewText.value+'</p></div>';reviewList.prepend(d);e.target.reset()}
+</script>
+</body>
+</html>
